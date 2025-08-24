@@ -1,0 +1,28 @@
+{% extends "home/base.html" %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+    <h2 style="text-align: center;">Create an Account</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" style="
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        ">Sign Up</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 15px;">
+        Already have an account?
+        <a href="{% url 'login' %}">Log in</a>
+    </p>
+</div>
+{% endblock %}

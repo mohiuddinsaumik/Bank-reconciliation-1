@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Reconciliation Preview (Top 50 Rows)</h2>
+
+<div>
+  {{ preview_html|safe }}
+</div>
+
+
+<a href="/media/reconciled/reconciled_data.csv" class="download-btn" download>⬇️ Download CSV</a>
+<a href="/media/reconciled/reconciled_data.xlsx" class="download-btn" download>⬇️ Download Excel</a>
+
+
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 8px;
+    border: 1px solid #999;
+    text-align: left;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  /* Updated matching styles */
+  td:contains("Match") {
+    background-color: #ddffdd;
+    color: green;
+  }
+
+  td:contains("Not Matched"),
+  td:contains("Mismatch in") {
+    background-color: #ffdddd;
+    color: red;
+  }
+ 
+  .download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4CAF50, #45A049);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .download-btn:hover {
+    background: linear-gradient(135deg, #45A049, #3e8e41);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+
+</style>
+
+{% endblock %}

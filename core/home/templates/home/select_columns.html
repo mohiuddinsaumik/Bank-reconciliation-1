@@ -1,0 +1,32 @@
+<p style="color: green;">Template loaded</p>
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Select Columns for Matching</h2>
+
+<form method="post" action="{% url 'reconcile' %}">
+  {% csrf_token %}
+  
+  <p>
+    Match Column from File 1:
+    <select name="match_column1" required>
+      {% for col in columns1 %}
+        <option value="{{ col }}">{{ col }}</option>
+      {% endfor %}
+    </select>
+  </p>
+
+  <p>
+    Match Column from File 2:
+    <select name="match_column2" required>
+      {% for col in columns2 %}
+        <option value="{{ col }}">{{ col }}</option>
+      {% endfor %}
+    </select>
+  </p>
+
+  <button type="submit">Reconcile</button>
+</form>
+
+{% endblock %}
+

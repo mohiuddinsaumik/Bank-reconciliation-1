@@ -1,0 +1,14 @@
+<!-- home/templates/home/error.html -->
+{% extends "home/upload.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        {% if retry_url %}
+            <a href="{{ retry_url }}" class="btn btn-warning">Try Again</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+ItemCode,Qty,ProductID,Stock,Match Status
+A001,10.0,A001,23.0,Match
+A002,15.0,A002,21.0,Match
+A003,25.0,,,Not Matched
+A004,5.0,,,Not Matched
+A005,22.0,A005,11.0,Match
+A006,43.0,,,Not Matched
+A007,21.0,,,Not Matched
+A008,43.0,A008,33.0,Match
+A009,23.0,,,Not Matched
+A010,421.0,A010,55.0,Match
+,,C003,22.0,Not Matched
+,,F004,43.0,Not Matched
+,,L331,43.0,Not Matched

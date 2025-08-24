@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Your Reconciliation History</h2>
+
+{% if sessions %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Session Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Bank Statement</th>
+                    <th>General Ledger</th>
+                    <th>Results</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for session in sessions %}
+                <tr>
+                    <td>{{ session.name }}</td>
+                    <td>{{ session.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if session.status == 'completed' %}bg-success
+                            {% elif session.status == 'failed' %}bg-danger
+                            {% else %}bg-secondary{% endif %}">
+                            {{ session.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        {% with bs=session.bank_statements.first %}
+                            {% if bs %}
+                                <a href="{{ bs.file.url }}" download class="btn btn-sm btn-outline-primary">
+                                    Download
+                                </a>
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+                    <td>
+                        {% with gl=session.general_ledgers.first %}
+                            {% if gl %}
+                                <a href="{{ gl.file.url }}" download class="btn btn-sm btn-outline-primary">
+                                    Download
+                                </a>
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+                    <td>
+                        {% with result=session.reconciliationresult_set.first %}
+                            {% if result %}
+                                <a href="{{ result.result_file.url }}" download class="btn btn-sm btn-primary">
+                                    Download Results
+                                </a>
+                                <a href="{% url 'view_result' result.id %}" class="btn btn-sm btn-info">
+                                    View Details
+                                </a>
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No reconciliation history yet. <a href="{% url 'upload_files' %}">Start a new reconciliation</a>.
+    </div>
+{% endif %}
+
+{% endblock %}

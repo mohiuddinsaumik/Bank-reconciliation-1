@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Session Details</h2>
+<p>Session: {{ session.name }}</p>
+<p>Created: {{ session.created_at }}</p>
+
+<h3>Results</h3>
+<ul>
+  {% for result in results %}
+  <li>
+    <a href="{{ result.result_file.url }}">Download Result</a>
+    ({{ result.created_at }})
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
